@@ -28,20 +28,40 @@ export function ProductDetail() {
   const unitPrice = basePrice * packMultiplier[pack]
 
   const ref = useGsap<HTMLElement>(({ gsap, container }) => {
-    gsap.from(container.querySelector("[data-product-gallery]"), {
-      x: -40,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      scrollTrigger: { trigger: container, start: "top 75%" },
-    })
-    gsap.from(container.querySelector("[data-product-info]"), {
-      x: 40,
-      opacity: 0,
-      duration: 0.9,
-      ease: "power3.out",
-      scrollTrigger: { trigger: container, start: "top 75%" },
-    })
+    const gallery = container.querySelector("[data-product-gallery]")
+    const info = container.querySelector("[data-product-info]")
+    const trigger = {
+      trigger: container,
+      start: "top 85%",
+      toggleActions: "play none none none",
+    } as const
+
+    if (gallery) {
+      gsap.fromTo(
+        gallery,
+        { x: -40, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: trigger,
+        },
+      )
+    }
+    if (info) {
+      gsap.fromTo(
+        info,
+        { x: 40, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: trigger,
+        },
+      )
+    }
   })
 
   const handleAddToCart = () => {

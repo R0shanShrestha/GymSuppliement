@@ -12,17 +12,25 @@ const features = [
 
 export function Features() {
   const ref = useGsap<HTMLElement>(({ gsap, container }) => {
-    gsap.from(container.querySelectorAll("[data-feature]"), {
-      y: 30,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: container,
-        start: "top 85%",
+    const items = container.querySelectorAll("[data-feature]")
+    if (!items.length) return
+
+    gsap.fromTo(
+      items,
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 90%",
+          toggleActions: "play none none none",
+        },
       },
-    })
+    )
   })
 
   return (

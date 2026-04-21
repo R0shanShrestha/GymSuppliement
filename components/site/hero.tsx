@@ -65,7 +65,7 @@ export function Hero() {
             </p>
             <div className="mt-6 sm:mt-7" data-hero-cta>
               <a
-                href="#shop"
+                href="/shop"
                 className="inline-flex items-center justify-center rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
               >
                 Shop Now
@@ -78,7 +78,7 @@ export function Hero() {
             className="relative order-first aspect-[4/3] w-full md:order-none"
           >
             <Image
-              src="/hero-supplements.jpg"
+              src="/hero-supplements.png"
               alt="Premium Wang supplements collection with protein, creatine, and omega-3 products"
               fill
               priority

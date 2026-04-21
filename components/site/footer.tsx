@@ -5,14 +5,24 @@ import { useGsap } from "@/hooks/use-gsap"
 
 export function Footer() {
   const ref = useGsap<HTMLElement>(({ gsap, container }) => {
-    gsap.from(container.querySelectorAll("[data-foot-col]"), {
-      y: 30,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power3.out",
-      scrollTrigger: { trigger: container, start: "top 90%" },
-    })
+    const cols = container.querySelectorAll("[data-foot-col]")
+    if (!cols.length) return
+    gsap.fromTo(
+      cols,
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 95%",
+          toggleActions: "play none none none",
+        },
+      },
+    )
   })
 
   return (

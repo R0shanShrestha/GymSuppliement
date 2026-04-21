@@ -9,11 +9,11 @@ type Props = {
 }
 
 const links = [
-  { label: "Shop", href: "#shop" },
-  { label: "Categories", href: "#categories" },
-  { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Reviews", href: "#reviews" },
+  { label: "Shop", href: "/shop" },
+  { label: "Categories", href: "/shop" },
+  { label: "About", href: "/#about" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Reviews", href: "/#reviews" },
 ]
 
 export function MobileMenu({ open, onClose }: Props) {

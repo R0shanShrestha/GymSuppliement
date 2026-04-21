@@ -6,25 +6,46 @@ import { useGsap } from "@/hooks/use-gsap"
 
 export function Gallery() {
   const ref = useGsap<HTMLElement>(({ gsap, container }) => {
-    gsap.from(container.querySelector("[data-gal-heading]"), {
-      y: 24,
-      opacity: 0,
-      duration: 0.7,
-      ease: "power3.out",
-      scrollTrigger: { trigger: container, start: "top 80%" },
-    })
-    gsap.from(container.querySelectorAll("[data-gal-item]"), {
-      y: 40,
-      opacity: 0,
-      scale: 0.96,
-      duration: 0.7,
-      stagger: 0.1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: container.querySelector("[data-gal-grid]"),
-        start: "top 85%",
-      },
-    })
+    const heading = container.querySelector("[data-gal-heading]")
+    const items = container.querySelectorAll("[data-gal-item]")
+
+    if (heading) {
+      gsap.fromTo(
+        heading,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: container,
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
+        },
+      )
+    }
+
+    if (items.length) {
+      gsap.fromTo(
+        items,
+        { y: 40, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: container.querySelector("[data-gal-grid]"),
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
+        },
+      )
+    }
 
     // Subtle parallax on gallery images
     container.querySelectorAll<HTMLElement>("[data-gal-parallax]").forEach((el) => {

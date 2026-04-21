@@ -47,13 +47,13 @@ export function Header() {
               </span>
             </Link>
             <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
-              <Link href="#shop" className="transition-colors hover:text-foreground">
+              <Link href="/shop" className="transition-colors hover:text-foreground">
                 Shop
               </Link>
-              <Link href="#categories" className="transition-colors hover:text-foreground">
+              <Link href="/shop" className="transition-colors hover:text-foreground">
                 Categories
               </Link>
-              <Link href="#about" className="transition-colors hover:text-foreground">
+              <Link href="/#about" className="transition-colors hover:text-foreground">
                 About
               </Link>
             </nav>

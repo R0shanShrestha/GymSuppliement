@@ -28,24 +28,45 @@ const testimonials = [
 
 export function Testimonials() {
   const ref = useGsap<HTMLElement>(({ gsap, container }) => {
-    gsap.from(container.querySelector("[data-rev-heading]"), {
-      y: 24,
-      opacity: 0,
-      duration: 0.7,
-      ease: "power3.out",
-      scrollTrigger: { trigger: container, start: "top 80%" },
-    })
-    gsap.from(container.querySelectorAll("[data-rev-card]"), {
-      y: 40,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: container.querySelector("[data-rev-grid]"),
-        start: "top 85%",
-      },
-    })
+    const heading = container.querySelector("[data-rev-heading]")
+    const cards = container.querySelectorAll("[data-rev-card]")
+
+    if (heading) {
+      gsap.fromTo(
+        heading,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: container,
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
+        },
+      )
+    }
+
+    if (cards.length) {
+      gsap.fromTo(
+        cards,
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: container.querySelector("[data-rev-grid]"),
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
+        },
+      )
+    }
   })
 
   return (
